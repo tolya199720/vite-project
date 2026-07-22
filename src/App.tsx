@@ -1,10 +1,14 @@
 import './App.css'
-import CoursesComponent from "./MyComponents/CoursesComponent.tsx"
+import {RicksAndMortisComponent} from "./MyComponents/RicksAndMortisComponent.tsx"
+
 
 function App() {
+
+
+
     return (
 
-        <CoursesComponent/>
+        <RicksAndMortisComponent/>
 
     )
 
