@@ -13,7 +13,7 @@ export const RickAndMortiComponent:FC<IProps> = ({props}: { props: Icharacters }
              <div>
             {props.name}, {props.status},{props.species}
              </div>
-            <div>`
+            <div>
                 {<img src= {props.image} alt=""/>},
             </div>
 
