@@ -1,17 +1,26 @@
 import {FetchUser} from "../services/file.tsx";
 import {useEffect, useState} from "react";
-import {useEffect} from "react";
-import type {User} from "./TodoComponent.tsx";
+import type {IUser} from "./TodoComponent.tsx";
+import TodoComponent from "./TodoComponent.tsx"
 
-export const Users = ()=>{
+export const User = ()=>{
 
-       let [use,setUser] = useState<User | null>(null);
+       const [users,setUsers] = useState<IUser [] | null>(null);
 
        useEffect(() => {
+              const FetchAll = async ()=>{
+                     const value  = await FetchUser();
+                     setUsers(value);
+              }
 
-
-
+           void   FetchAll();
        }, []);
+
+       return(
+           <div>
+                  {users && users.map((user)=> <TodoComponent key = {user.id} props={user}/>)}
+           </div>
+       )
 
 
 }

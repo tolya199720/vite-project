@@ -1,21 +1,27 @@
 import type {FC} from "react";
 
-export type User ={
-    "userId": number,
-    "id": number,
-    "title": string,
-    "completed": boolean
+export interface IUser {
+    userId: number,
+    id: number,
+    title: string,
+    completed: boolean
+}
+
+export interface UserProps{
+    props:IUser;
 }
 
 
 
 
-export const User:FC<User> = ({userId,id,title,completed}:User)=>{
+ const TodoComponent:FC<UserProps> = ({props})=>{
     return(
         <div>
-            {userId},{id},{title},{completed}
+            {props.userId},{props.id},{props.title},{props.completed}
         </div>
     )
 
 
 }
+
+export default TodoComponent;
