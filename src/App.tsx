@@ -1,5 +1,6 @@
 import './App.css'
-import {Coments} from "./MyComponents/coments.tsx";
+
+import {Posts} from "./MyComponents/posts.tsx";
 
 
 function App() {
@@ -8,7 +9,7 @@ function App() {
 
     return (
 
-        <Coments/>
+        <Posts/>
 
     )
 
