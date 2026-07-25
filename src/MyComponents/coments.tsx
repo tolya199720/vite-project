@@ -9,6 +9,7 @@ export const Coments = ()=>{
     const [coments,useComents] = useState<IComent[]>([]);
 
     useEffect(() => {
+
         fetchComent().then(res => useComents(res))
 
     }, []);
