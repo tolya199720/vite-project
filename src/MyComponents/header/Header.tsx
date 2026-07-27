@@ -8,6 +8,7 @@ export const Header = ()=>
             <Link to="/PageComments">  Comments </Link>
             <Link to="/PagePosts">  Posts </Link>
             <Link to="/PageProducts"> Products </Link>
+            <hr/>
         </nav>
     )
 }

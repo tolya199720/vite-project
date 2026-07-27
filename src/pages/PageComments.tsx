@@ -1,5 +1,12 @@
+import {Link} from "react-router-dom";
+import {Outlet} from "react-router";
+
 export const PageComments=()=>{
     return(
-        <div> Comments</div>
+        <div>
+            <Link to={'CommentsJsonpLaceholder'}>Comments</Link>
+            <hr/>
+            <Outlet/>
+        </div>
     )
 }
