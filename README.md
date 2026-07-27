@@ -1,75 +1,62 @@
-# React + TypeScript + Vite
+Побудувати меню з можливістю переходу на наступні сторінки:
+/users
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+/posts
 
-Currently, two official plugins are available:
+/comments
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+/products
 
-## React Compiler
+Контент на сторінках відсутній. Лише грамотна обробка роутів в двох варіантах (router object  та browser router (необов’язково, але рекомендовано))
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+#qL0b5uh---------------------------------------------------------------------
 
-## Expanding the ESLint configuration
+Побудувати меню, з можливістю переходу на наступні маршрути:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+/users/jsonplaceholder
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+/users/dummyjson
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+/posts/jsonplaceholder
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+/posts/dummyjson
 
-```
+/comments/jsonplaceholder
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Контент на сторінках відсутній. Лише грамотна обробка роутів
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+#Uyj2GjyDDF--------------------------------------------------------------
 
-```
+Побудувати меню, з можливістю переходу на наступні маршрути:
+
+/users/jsonplaceholder – відобразити всі об’єкти з  https://jsonplaceholder.typicode.com/users
+
+/users/dummyjson – відобразити всі об’єкти з https://dummyjson.com/users
+
+/posts/jsonplaceholder- відобразити всі об’єкти з  https://jsonplaceholder.typicode.com/posts
+
+/posts/dummyjson – відобразити всі об’єкти з https://dummyjson.com/posts
+
+/comments/jsonplaceholder – відобразити всі об’єкти з https://jsonplaceholder.typicode.com/comments
+
+/comments/dummyjson – відобразити всі об’єкти з https://dummyjson.com/comments
+
+
+
+
+
+#tntlwuxFxI5----------------------------------------------------------------
+
+Маршрутизація.
+
+Є наступні сторінки: UsersPage – відтворює користувачів з api dummyjson.com (довільна розмітка та кількість інфи про об’єкт) PostsPage – відтворює пости з  api dummyjson.com (довільна розмітка та кількість інфи про об’єкт)
+
+Відтворювати тільки перший відданий пул об’єктів (30 об’єктів чи скільки віддає апі) (без пагінації і не звертаючи увагу на залишки)
+
+#z5PFSTAK-------------------------------------------------------------
+
+На головній сторінці вивести всіх користувачів з будь-якого апі.
+
+При кліку на певного користувача вивести його корзини товарів, не заміняючи батьківський компонент (поруч з зі списком користувачів)
+
