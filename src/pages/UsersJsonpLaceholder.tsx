@@ -1,3 +1,5 @@
+import type {FC, ReactNode} from "react";
+
 interface IUsers {
 
     "id": number,
@@ -25,17 +27,25 @@ interface IUsers {
 
 type PropsUser ={
     props:IUsers;
-    children:
+    children:ReactNode;
+}
+const UsersJson= async () :Promise<PropsUser[]> =>{
+    const response = await fetch("https://jsonplaceholder.typicode.com/users");
+    return await response.json();
 }
 
-export const UsersJsonpLaceholder = () => {
-    const url = "https://jsonplaceholder.typicode.com/users";
-    const UsersJsonpLaceholder = async () => {
-        const users = await fetch(url).then(res => res.json())
+const User = ()=>{
+    const user = UsersJson();
 
-    }
+}
 
-    return (
-        UsersJsonpLaceholder()
+export const UsersJsonpLaceholder = async () => {
+
+
+    return(
+        <>
+            {}
+        </>
     )
 }
+
