@@ -1,10 +1,11 @@
-import {createBrowserRouter, Route} from "react-router";
+import {createBrowserRouter} from "react-router";
+// import{Route} from "react-router";
 import {MainLayout} from "../Layouts/MainLayout.tsx";
 import {PageComments} from "../pages/PageComments.tsx";
 import {PagePosts} from "../pages/PagePosts.tsx";
 import {PageProducts} from "../pages/PageProducts.tsx";
 import {PageUsers} from "../pages/PageUsers.tsx";
-import {BrowserRouter, Routes} from "react-router-dom";
+// import {BrowserRouter, Routes} from "react-router-dom";
 import {UsersJsonpLaceholder} from "../pages/UsersJsonpLaceholder.tsx"
 import {UsersDummyJson} from "../pages/UsersDummyJson.tsx";
 import {CommentsJsonPlaceholder} from "../pages/CommentsJsonPlaceholder.tsx";
@@ -40,17 +41,17 @@ export const router = createBrowserRouter([
     }]
 )
 
-export function Brouter(){
-    return(
-        <BrowserRouter>
-            <Routes>
-                <Route path="/" element={<MainLayout />}>
-                    <Route path="PagePosts" element={<PagePosts />} />
-                    <Route path="PageProducts" element={<PageProducts />} />
-                    <Route path="PageUsers" element={<PageUsers />} />
-                    <Route path={'PageComments'} element= {<PageComments/>} />
-                </Route>
-            </Routes>
-        </BrowserRouter>
-    )
-}
+// export function Brouter(){
+//     return(
+//         <BrowserRouter>
+//             <Routes>
+//                 <Route path="/" element={<MainLayout />}>
+//                     <Route path="PagePosts" element={<PagePosts />} />
+//                     <Route path="PageProducts" element={<PageProducts />} />
+//                     <Route path="PageUsers" element={<PageUsers />} />
+//                     <Route path={'PageComments'} element= {<PageComments/>} />
+//                 </Route>
+//             </Routes>
+//         </BrowserRouter>
+//     )
+// }

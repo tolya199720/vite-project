@@ -1,4 +1,4 @@
-import type {FC, ReactNode} from "react";
+import {type FC, type ReactNode, useEffect, useState} from "react";
 
 interface IUsers {
 
@@ -29,23 +29,39 @@ type PropsUser ={
     props:IUsers;
     children:ReactNode;
 }
-const UsersJson= async () :Promise<PropsUser[]> =>{
-    const response = await fetch("https://jsonplaceholder.typicode.com/users");
-    return await response.json();
-}
-
-const User = ()=>{
-    const user = UsersJson();
-
-}
-
-export const UsersJsonpLaceholder = async () => {
-
-
+const Purcel:FC<PropsUser>=({props}:PropsUser)=>{
     return(
         <>
-            {}
+            <h3>{props.id}:{props.name}</h3>
+            <p>{JSON.stringify(props)}</p>
         </>
     )
 }
+
+
+const UsersJson=  ()  =>{
+    const [users,SetUsers] = useState <IUsers[]> ([]);
+    useEffect(() => {
+       const replyFetch =async ()=>{
+        const name =  await fetch("https://jsonplaceholder.typicode.com/users")
+                            .then(res =>res.json())
+           SetUsers(name);
+       }
+        replyFetch()
+    }, []);
+
+    return (<>
+        {users.map(user => (
+            <Purcel key={user.id} props={user}>
+                {user.name}
+            </Purcel>
+        ))}
+    </>)
+}
+
+
+export const UsersJsonpLaceholder =  () => (
+            <div>{UsersJson()}</div>)
+
+
 
