@@ -1,4 +1,4 @@
-import {Basket} from "../components/basket.tsx"
+import {Basket} from "../components/Cards/basket.tsx"
 
 export const BasketPage=()=>(
     <>
