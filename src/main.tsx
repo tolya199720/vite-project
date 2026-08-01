@@ -1,8 +1,6 @@
-import {createRoot} from 'react-dom/client';
-import './index.css';
-import {RouterProvider} from 'react-router-dom';
-import {routes} from "./services/routes.tsx";
-
+import {createRoot} from "react-dom/client";
+import {RouterProvider} from "react-router";
+import {routes} from "./routs/routes.tsx";
 
 
 createRoot(document.getElementById('root')!)
