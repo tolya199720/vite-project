@@ -7,11 +7,13 @@ import {UserComponent} from "./userComponent.tsx"
 
 export const UsersComponent = () => {
     const [usersPage, SetUsersPage] = useState<IUser[]> ([]);
-    const [param, SetParam] = useSearchParams({page:'1'});
+    const[query] = useSearchParams();
 
     useEffect(() => {
-        getUsers().then(({users}:IUsersResponse)=>SetUsersPage(users))
-    }, [param]);
+
+           const page = (query.get("page")?? "1");
+        getUsers(page).then(({users}:IUsersResponse)=>SetUsersPage(users))
+    }, [query]);
 
     return(
         usersPage.map((user)=>{return <UserComponent props={user} key={user.id}/>})

@@ -1,12 +1,18 @@
-export const Pagination=()=>(
-    let [page,SetPage] =
+import {useSearchParams} from "react-router";
 
-    <div>
-        <button onClick={()=>{
+export const Pagination = () => {
+    const [query, SetQuery] = useSearchParams({page: "1"});
 
-        }}></button>
-        <button onClick={()=>{
+    return (<div>
+            <button onClick={() => {
+                const pg = Number(query.get("page") ?? 1);
+                SetQuery({page: (pg + 1).toString()})
+            }}>Next</button>
 
-        }}></button>
-    </div>
-)
+            <button onClick={() => {
+                const pg = Number(query.get("page") ?? 1);
+                SetQuery({page: (pg - 1).toString()})
+            }}> Turn Back and Next</button>
+        </div>
+    )
+}

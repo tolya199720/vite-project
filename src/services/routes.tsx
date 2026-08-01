@@ -5,6 +5,6 @@ import {UsersPage} from "../page/UsersPage.tsx"
 export const routes = createBrowserRouter([{
     path:'/', element:<MainLayout/>,
         children:[
-            {path:"users", element:<UsersPage/>}
+            {index:true, element:<UsersPage/>}
         ]
 }]);
