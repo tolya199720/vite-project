@@ -1,9 +1,8 @@
 import {createRoot} from "react-dom/client";
-import {RouterProvider} from "react-router";
-import {routes} from "./routs/routes.tsx";
+import App from "./App.tsx";
 
 
 createRoot(document.getElementById('root')!)
-    .render(<RouterProvider router={routes}/>)
+    .render(<App/>)
 
 
