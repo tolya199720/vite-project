@@ -1,17 +1,16 @@
 import './App.css'
-import {getAll} from "./axios/user.service.ts";
-import {useEffect} from "react";
-//import {NewComponent} from "./components/CurentComponent/NewComponent.tsx";
+import {Outlet} from "react-router";
+import {MenuComponent} from "./component/menuComponent.tsx";
+
 
 function App() {
 
-    useEffect(()=>{
-        getAll().then(value => console.log(value));
-    })
+
 
     return(
         <>
-
+            <MenuComponent/>
+            <Outlet/>
         </>
     )
 }
