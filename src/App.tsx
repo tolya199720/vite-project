@@ -1,6 +1,5 @@
-import './App.css'
+// import './App.css'
 import {Outlet} from "react-router";
-import {MenuComponent} from "./component/menuComponent.tsx";
 
 
 function App() {
@@ -9,7 +8,7 @@ function App() {
 
     return(
         <>
-            <MenuComponent/>
+
             <Outlet/>
         </>
     )
