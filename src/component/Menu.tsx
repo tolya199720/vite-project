@@ -3,7 +3,7 @@ import {useNavigate} from "react-router";
 export const Menu =() => {
     const navigate = useNavigate();
     const handleClick  =()=>{
-        navigate("/CarsPage")
+        navigate("/cars")
     }
     const handleClickAdd =()=>{
         navigate("/addcars")
@@ -11,8 +11,8 @@ export const Menu =() => {
 
     return (
             <div>
-                <button onClick={handleClick}> </button>
-                <button onClick={handleClickAdd}> </button>
+                <button onClick={handleClick}> CarsPage</button>
+                <button onClick={handleClickAdd}> AddCars</button>
             </div>
     );
 };

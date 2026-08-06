@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import type {ICar} from "./ICar.ts";
 import {Car} from "./Car.component.tsx";
-import {getCars} from "../../services/CarServise.tsx";
+import {getCars} from "../services/CarServise.tsx";
 
 export const CarsComponent =() => {
 
@@ -13,8 +13,9 @@ export const CarsComponent =() => {
     },[])
 
     return (
-
-        cars.map((cars, key)=>(<Car props={cars} key={key}/>))
+        <>
+            {cars.map((cars, key) => (<Car props={cars} key={key}/>))}
+        </>
 
 
     );

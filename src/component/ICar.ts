@@ -1,6 +1,6 @@
 export interface ICar {
     id?:number,
-    age:string,
+    year:string,
     price:number,
     brand: string;
 }
