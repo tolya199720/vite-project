@@ -1,15 +1,10 @@
-import {createRoot} from "react-dom/client";
-import {createBrowserRouter, RouterProvider} from "react-router";
-import {MainLoyout} from "./loyouts/MainLoyout.tsx";
-import {CarsPage} from "./page/carsPage.tsx";
-import {AddCarsPage} from "./page/AddCarsPage.tsx";
+import {RouterProvider,createBrowserRouter} from "react-router";
+import{createRoot} from "react-dom/client"
+import {MainLayout} from "./servises/layout/MainLayout.tsx";
 
-const routs= createBrowserRouter([{
-    path:'/', element:<MainLoyout/>,children:[
-        {path:"/cars",element:<CarsPage/>},
-        {path:"/addcars",element:<AddCarsPage/>}
-    ]
+const routs =createBrowserRouter([{
+    path:'/', element:<MainLayout/>
 }])
 
 createRoot(document.getElementById("root")!)
-.render(<RouterProvider router={routs}/>)
+ .render(<RouterProvider router={routs} />)
