@@ -8,7 +8,7 @@ type propsCar={
 
 export const Car:FC<propsCar>=({props})=>{
     return(
-        <p>
+        <p className="flex flex-row">
             {props.brand} {props.price}
         </p>
     )

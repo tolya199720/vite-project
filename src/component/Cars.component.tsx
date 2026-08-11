@@ -13,9 +13,9 @@ export const CarsComponent =() => {
     },[])
 
     return (
-        <>
+        <div className="flex flex-col items-center justify-center" >
             {cars.map((cars, key) => (<Car props={cars} key={key}/>))}
-        </>
+        </div>
 
 
     );

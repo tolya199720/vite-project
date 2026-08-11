@@ -1,22 +1,12 @@
 
 import {useForm} from "react-hook-form";
 import type {ICar} from "./ICar.ts";
-import * as Joi from "joi";
+
 import {joiResolver} from "@hookform/resolvers/joi";
 import {pushCar} from "../services/CarServise.tsx";
+import {JoiRes} from "../joi/joi-car-resolver.tsx";
 
-const JoiRes = Joi.object({
-    year:Joi.number().required().min(1990).max(2024).messages({
-        "number.min":"min", "number.max":"max"
-    }),
-    price:Joi.number().required().min(0).max(1000000).messages({
-        "number.min":"min", "number.max":"max"
-    }),
-    brand:Joi.string().required().max(20).min(1).pattern(new RegExp('^[a-zA-Zа-яА-яёЁіІїЇєЄҐґ]{1,20}$')).messages({
-        "string.pattern.base":"error",
-        "string.min":"min", "string.max":"max"
-    }),
-})
+
 
 export const PushCar =()=>{
     const {handleSubmit,register,formState:{errors}} = useForm<ICar>({mode: "all",resolver:joiResolver(JoiRes)});
@@ -26,17 +16,19 @@ export const PushCar =()=>{
        return pushCar(data);
     }
     return(
-        <form onSubmit={handleSubmit(onSubmit)}>
-            <label>
-            <input type={"text"} placeholder={"brand"} {...register("brand")}/>{errors.brand?.message}
+        <div className="flex min-h-screen w-full items-center justify-center">
+        <form onSubmit={handleSubmit(onSubmit) } className="flex w-full max-w-md flex-col gap-4 rounded-lg border p-6">
+            <label className="flex flex-col gap-1">
+            <input type={"text"} className="rounded border px-3 py-2 outline-none focus:border-blue-500" placeholder={"brand"} {...register("brand")}/>{errors.brand?.message}
             </label>
-            <label>
-            <input type={"number"} placeholder={"year"} {...register("year")}/>{errors.year?.message}
+            <label className="flex flex-col gap-1">
+            <input type={"number"} className="rounded border px-3 py-2 outline-none focus:border-blue-500" placeholder={"year"} {...register("year")}/>{errors.year?.message}
             </label>
-            <label>
-            <input type={"number"} placeholder={"price"} {...register("price")}/>{errors.price?.message}
+            <label className="flex flex-col gap-1">
+            <input type={"number"} className="rounded border px-3 py-2 outline-none focus:border-blue-500" placeholder={"price"} {...register("price")}/>{errors.price?.message}
             </label>
 
         </form>
+        </div>
     )
 }
